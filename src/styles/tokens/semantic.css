@@ -1,0 +1,77 @@
+:root {
+  --background: var(--graphite-50);
+  --foreground: var(--graphite-900);
+  --surface: #ffffff;
+  --surface-elevated: var(--graphite-100);
+  --muted: var(--graphite-200);
+  --muted-foreground: var(--graphite-600);
+  --primary: var(--blue-700);
+  --primary-foreground: #ffffff;
+  --accent-brand: var(--blue-500);
+  --border: var(--graphite-200);
+  --input-border: var(--graphite-500);
+  --ring: var(--blue-700);
+  --success: #15803d;
+  --warning: #a16207;
+  --destructive: #b91c1c;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --input: var(--input-border);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --chart-1: var(--blue-500);
+  --chart-2: var(--graphite-500);
+  --chart-3: var(--graphite-600);
+  --chart-4: var(--graphite-700);
+  --chart-5: var(--graphite-900);
+  --radius: 8px;
+}
+
+.dark {
+  --background: var(--graphite-950);
+  --foreground: var(--graphite-100);
+  --surface: var(--graphite-900);
+  --surface-elevated: var(--graphite-800);
+  --muted: var(--graphite-800);
+  --muted-foreground: var(--graphite-400);
+  --primary: var(--blue-400);
+  --primary-foreground: var(--graphite-950);
+  --accent-brand: var(--blue-500);
+  --border: var(--graphite-800);
+  --input-border: var(--graphite-500);
+  --ring: var(--blue-400);
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --destructive: #f87171;
+
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface-elevated);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-elevated);
+  --secondary-foreground: var(--foreground);
+  --accent: var(--muted);
+  --accent-foreground: var(--foreground);
+  --input: var(--input-border);
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--muted);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}

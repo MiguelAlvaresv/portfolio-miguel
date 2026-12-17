@@ -1,0 +1,25 @@
+:root {
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  --blue-950: #172554;
+
+  --graphite-50: #fafafa;
+  --graphite-100: #f4f4f5;
+  --graphite-200: #e4e4e7;
+  --graphite-300: #d4d4d8;
+  --graphite-400: #a1a1aa;
+  --graphite-500: #71717a;
+  --graphite-600: #52525b;
+  --graphite-700: #3f3f46;
+  --graphite-800: #27272a;
+  --graphite-900: #18181b;
+  --graphite-950: #09090b;
+}

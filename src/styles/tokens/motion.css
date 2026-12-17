@@ -1,0 +1,18 @@
+:root {
+  --motion-instant: 0ms;
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-slow: 450ms;
+  --motion-reveal: 600ms;
+  --motion-page: 900ms;
+  --motion-cinematic: 1500ms;
+  --ease-linear: linear;
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-stagger: 60ms;
+  --motion-ambient: 12s;
+  --motion-pulse: 3s;
+  --motion-reveal-distance: 24px;
+}

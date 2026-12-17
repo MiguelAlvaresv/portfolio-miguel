@@ -1,0 +1,11 @@
+:root {
+  --text-display-size: clamp(2.5rem, 8vw, 6rem);
+  --text-h1-size: clamp(2rem, 5vw, 4rem);
+  --text-h2-size: clamp(1.75rem, 4vw, 3rem);
+  --text-h3-size: clamp(1.5rem, 2.5vw, 2rem);
+  --text-h4-size: clamp(1.25rem, 2vw, 1.5rem);
+  --text-body-lg-size: 1.125rem;
+  --text-body-size: 1rem;
+  --text-body-sm-size: 0.875rem;
+  --text-caption-size: 0.75rem;
+}

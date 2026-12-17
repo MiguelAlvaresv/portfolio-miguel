@@ -1,0 +1,10 @@
+:root {
+  --container-content: 768px;
+  --container-default: 1200px;
+  --container-wide: 1440px;
+  --page-padding-mobile: 20px;
+  --page-padding-tablet: 32px;
+  --page-padding-desktop: 64px;
+  --section-spacing-mobile: 64px;
+  --section-spacing-desktop: 128px;
+}

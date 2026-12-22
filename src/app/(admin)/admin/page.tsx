@@ -5,12 +5,12 @@ import { buttonVariants } from "@/components/ui/button";
 
 export default function AdminFoundationPage() {
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-[var(--container-default)] flex-col gap-8 px-8 py-10">
+    <main className="mx-auto flex min-h-dvh w-full max-w-(--container-default) flex-col gap-8 px-8 py-10">
       <header className="flex flex-wrap items-center justify-between gap-4">
         <Wordmark />
         <ThemeSelector scope="admin" />
       </header>
-      <section className="border-border bg-surface max-w-[var(--container-content)] rounded-lg border p-6 shadow-sm">
+      <section className="border-border bg-surface max-w-(--container-content) rounded-lg border p-6 shadow-sm">
         <p className="text-muted-foreground font-mono text-xs tracking-wide uppercase">
           Painel
         </p>

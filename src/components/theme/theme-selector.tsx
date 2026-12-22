@@ -22,7 +22,13 @@ function readTheme(scope: ThemeScope): ThemeChoice {
   );
 }
 
-export function ThemeSelector({ scope }: { scope: ThemeScope }) {
+export function ThemeSelector({
+  scope,
+  name,
+}: {
+  scope: ThemeScope;
+  name?: string;
+}) {
   const [serverSnapshot] = useState<ThemeChoice>("light");
   const current = useSyncExternalStore(
     subscribe,
@@ -40,7 +46,7 @@ export function ThemeSelector({ scope }: { scope: ThemeScope }) {
     window.dispatchEvent(new Event("portfolio-theme-change"));
   }
 
-  const groupName = `theme-${scope}`;
+  const groupName = name ?? `theme-${scope}`;
 
   return (
     <fieldset

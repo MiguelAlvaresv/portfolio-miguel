@@ -4,10 +4,13 @@ import { expect, test } from "@playwright/test";
 test("temas do site e do painel permanecem independentes", async ({ page }) => {
   await page.goto("/");
   await page.locator("[data-theme-ready='true']").waitFor();
-  await page
-    .getByRole("group", { name: "Tema do site" })
-    .getByText("Escuro", { exact: true })
-    .click();
+  const activateDark = page.getByRole("button", { name: "Ativar tema escuro" });
+  if (await activateDark.isVisible()) {
+    await activateDark.click();
+  } else {
+    await page.getByRole("button", { name: "Ativar tema claro" }).click();
+    await activateDark.click();
+  }
   await expect(page.locator("html")).toHaveClass(/dark/);
 
   await page.goto("/admin");
@@ -21,7 +24,7 @@ test("temas do site e do painel permanecem independentes", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("html")).toHaveClass(/dark/);
   await expect(
-    page.getByRole("heading", { name: "Fundação do projeto" }),
+    page.getByRole("heading", { name: "Miguel Alvares" }),
   ).toBeVisible();
 });
 

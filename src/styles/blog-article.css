@@ -1,0 +1,147 @@
+.blog-article-body {
+  max-width: 42rem;
+}
+
+.blog-article-body > * + * {
+  margin-top: 1.15rem;
+}
+
+.blog-article-body h2,
+.blog-article-body h3,
+.blog-article-body h4,
+.blog-article-body h5,
+.blog-article-body h6 {
+  scroll-margin-top: 7rem;
+  font-family: var(--font-display), var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+
+.blog-article-body h2 {
+  margin-top: 2.5rem;
+  font-size: var(--text-h3-size);
+  line-height: 1.15;
+}
+
+.blog-article-body h3 {
+  margin-top: 2rem;
+  font-size: var(--text-h4-size);
+  line-height: 1.25;
+}
+
+.blog-article-body p,
+.blog-article-body li {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.blog-article-body a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.blog-article-body a:hover {
+  color: var(--accent-brand);
+}
+
+.blog-article-body a:focus-visible {
+  outline: none;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 50%, transparent);
+}
+
+.blog-article-body ul,
+.blog-article-body ol {
+  padding-left: 1.35rem;
+}
+
+.blog-article-body ul {
+  list-style: disc;
+}
+
+.blog-article-body ol {
+  list-style: decimal;
+}
+
+.blog-article-body blockquote {
+  border-left: 2px solid var(--accent-brand);
+  padding-left: 1rem;
+  color: var(--muted-foreground);
+}
+
+.blog-article-body hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin-block: 2rem;
+}
+
+.blog-article-body :not(pre) > code {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.9em;
+  background: var(--muted);
+  border-radius: 0.3rem;
+  padding: 0.1rem 0.35rem;
+}
+
+.blog-article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.blog-article-body th,
+.blog-article-body td {
+  border: 1px solid var(--border);
+  padding: 0.65rem 0.75rem;
+  text-align: left;
+}
+
+.blog-article-body th {
+  background: var(--surface-elevated);
+  font-weight: 600;
+}
+
+.blog-table-scroll,
+.blog-code-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.blog-code-block {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+}
+
+.blog-code-block pre {
+  margin: 0;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.blog-mermaid svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.blog-code-block .shiki,
+.blog-code-block .shiki span {
+  color: var(--shiki-light);
+  background-color: transparent;
+}
+
+.blog-code-block .shiki {
+  background-color: var(--shiki-light-bg);
+}
+
+.dark .blog-code-block .shiki,
+.dark .blog-code-block .shiki span {
+  color: var(--shiki-dark);
+}
+
+.dark .blog-code-block .shiki {
+  background-color: var(--shiki-dark-bg);
+}

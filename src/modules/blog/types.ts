@@ -6,6 +6,13 @@ export type BlogCategory = {
   slug: string;
 };
 
+export type BlogCover = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
 export type BlogPost = {
   id: string;
   publicationStatus: PublicationStatus;
@@ -17,6 +24,8 @@ export type BlogPost = {
   categoryId: string;
   readingTime: number;
   wordCount: number;
+  contentMarkdown: string;
+  cover: BlogCover | null;
 };
 
 export type BlogCatalog = {
@@ -57,4 +66,36 @@ export type BlogListResult = {
   hasPublications: boolean;
   hasResults: boolean;
   hasActiveFilters: boolean;
+};
+
+export type BlogHeading = {
+  id: string;
+  text: string;
+  level: 2 | 3;
+};
+
+export type BlogArticle = {
+  id: string;
+  title: string;
+  slug: string;
+  summary: string;
+  categoryName: string;
+  categorySlug: string;
+  publishedAt: string;
+  publishedLabel: string;
+  readingTime: number;
+  readingLabel: string;
+  cover: BlogCover | null;
+  contentMarkdown: string;
+  headings: BlogHeading[];
+};
+
+export type BlogRelatedItem = {
+  id: string;
+  title: string;
+  slug: string;
+  categoryName: string;
+  publishedAt: string;
+  publishedLabel: string;
+  readingLabel: string;
 };

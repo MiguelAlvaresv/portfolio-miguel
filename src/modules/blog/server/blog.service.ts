@@ -3,18 +3,25 @@ import {
   formatPublishedDate,
   normalizeSearchText,
 } from "@/modules/blog/format";
+import { extractHeadings } from "@/modules/blog/headings";
 import {
   BLOG_PAGE_SIZE,
   hasActiveBlogFilters,
   parseBlogSearchParams,
 } from "@/modules/blog/query";
+import {
+  estimateReadingTimeMinutes,
+  formatReadingTime,
+} from "@/modules/blog/reading-time";
 import type {
+  BlogArticle,
   BlogCatalog,
   BlogCategory,
   BlogListItem,
   BlogListQuery,
   BlogListResult,
   BlogPost,
+  BlogRelatedItem,
   BlogSearchParams,
 } from "@/modules/blog/types";
 
@@ -114,4 +121,82 @@ export function listBlogPosts(
     hasResults: items.length > 0,
     hasActiveFilters: hasActiveBlogFilters(query),
   };
+}
+
+function toArticle(
+  post: BlogPost,
+  categories: BlogCategory[],
+): BlogArticle | null {
+  const category = categoryById(categories, post.categoryId);
+  if (!post.firstPublishedAt || !category) {
+    return null;
+  }
+
+  const readingTime = estimateReadingTimeMinutes(post.contentMarkdown);
+
+  return {
+    id: post.id,
+    title: post.title,
+    slug: post.slug,
+    summary: post.summary,
+    categoryName: category.name,
+    categorySlug: category.slug,
+    publishedAt: post.firstPublishedAt,
+    publishedLabel: formatPublishedDate(post.firstPublishedAt),
+    readingTime,
+    readingLabel: formatReadingTime(readingTime),
+    cover: post.cover,
+    contentMarkdown: post.contentMarkdown,
+    headings: extractHeadings(post.contentMarkdown),
+  };
+}
+
+export function getPublishedPostBySlug(
+  slug: string,
+  catalog: BlogCatalog = blogCatalog,
+): BlogArticle | null {
+  const post = publishedPosts(catalog).find((item) => item.slug === slug);
+  if (!post) {
+    return null;
+  }
+
+  return toArticle(post, catalog.categories);
+}
+
+export function listRelatedPosts(
+  article: BlogArticle,
+  catalog: BlogCatalog = blogCatalog,
+): BlogRelatedItem[] {
+  return publishedPosts(catalog)
+    .filter(
+      (post) =>
+        post.id !== article.id &&
+        categoryById(catalog.categories, post.categoryId)?.slug ===
+          article.categorySlug,
+    )
+    .slice(0, 3)
+    .map((post) => {
+      const item = toListItem(post, catalog.categories);
+      if (!item || !post.firstPublishedAt) {
+        return null;
+      }
+
+      const readingTime = estimateReadingTimeMinutes(post.contentMarkdown);
+      return {
+        id: item.id,
+        title: item.title,
+        slug: item.slug,
+        categoryName: item.categoryName,
+        publishedAt: item.publishedAt,
+        publishedLabel: item.publishedLabel,
+        readingLabel: formatReadingTime(readingTime),
+      };
+    })
+    .filter((item): item is BlogRelatedItem => item !== null);
+}
+
+export function listPublishedSlugs(
+  catalog: BlogCatalog = blogCatalog,
+): Array<{ slug: string }> {
+  return publishedPosts(catalog).map((post) => ({ slug: post.slug }));
 }

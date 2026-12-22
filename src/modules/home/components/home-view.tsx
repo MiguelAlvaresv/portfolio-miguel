@@ -1,6 +1,6 @@
+import { ContactBand } from "@/components/layout/contact-band";
 import { AboutSection } from "@/modules/home/components/about-section";
 import { ArticlesSection } from "@/modules/home/components/articles-section";
-import { ContactBand } from "@/modules/home/components/contact-band";
 import { HeroSection } from "@/modules/home/components/hero-section";
 import { ProjectsSection } from "@/modules/home/components/projects-section";
 import { homeContent } from "@/modules/home/data/home-content";
